@@ -26,7 +26,7 @@ void Roster::MemoryAdd()
     }
     else
     {
-        new_range*2 = mass_range_*2;
+        new_range = mass_range_*2;
     }
 
     Wrestler* new_mass = new Wrestler[new_range];
@@ -46,7 +46,7 @@ Roster::Roster& operator=(const Roster& other)
     if(other.wres_list != nullptr)
     {
       new_list = new Wrestler[other.mass_range_];
-      for(size_t i = 0; i < other.k_wres)
+      for(size_t i = 0; i < other.k_wres_)
       {
           new_list[i] = other.wres_list_[i];
       }
@@ -60,26 +60,51 @@ Roster::Roster& operator=(const Roster& other)
 
 Roster::~Roster(){delete[] wres_list_}
 
-size_t GetSize() const{return k_wres;}
+size_t Roster::GetSize() const{return k_wres;}
 
-void SortByAgeAndWieght()
+void Roster::SortByAge()
 {
-    int min_age = std::numeric_limits<int>::max();
-    double min_weight = std::numeric_limits<>double::max();
-   for(size_t i = 0; i<k_wres_;i++)
-   {
-       if(wres_list_[i].year_of_born_ < min_age)
-       {
-           min_age = wres_list[i].year_of_born_;
-       }
-       if(wres_list_[i].weight_ < min_weight)
-       {
-           min_weight = wres_list_[i];
-       }
-   }
+    if(k_wres_ < 2) {return;}
+    for(size_t i = 0; i<k_wres_;i++)
+    {
+      size_t min_indx = i;
+      for(size_t j = i+1; j<k_wres_;i++)
+      {
+          if(wres_list[j].GetYearsOfBorn() < wres_list_[min_indx].GetYearsOfBorn)
+          {
+              min_indx = j;
+          }
+      }
+      if(min_indx != i)
+      {
+          Wrestler wres_buff = wres_list_[i];
+          wres_list_[i] = wres_list_[min_indx];
+          wres_list[min_indx] = wres_buff;
+      }
+    }
+}
 
-  Wrestler* new_mass = new Wrestler[mass_range_];
+void Roster::SortByWeight()
+{
+    if (k_wres_<2) {return;}
 
+    for(size_t i = 0; i<k_wres_;i++)
+    {
+        size_t min_indx = i;
+        for(size_t j = 0; j<k_wres_; j++)
+        {
+            if(wres_list_[j].GetWeight() < wres_list_[i].GetWeight())
+            {
+                min_indx = j;
+            }
+        }
 
+        if(min_indx != i)
+        {
+            Wrestler buff = wres_list_[i];
+            wres_list[i] = wres_list_[min_indx];
+            wres_list_[min_indx] = buff;
+        }
+    }
 }
 

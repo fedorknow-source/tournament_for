@@ -5,7 +5,6 @@ class Wrestler
 {
     char* full_name_;
     int year_of_born_;
-    int age_;
     double weight_;
     int club_;
 
@@ -18,7 +17,6 @@ class Wrestler
 
     const char* GetName()const;
     int GetYearOfBorn()const;
-    int GetAge()const ;
     double GetWeight()const;
     int GetClub() const;
 

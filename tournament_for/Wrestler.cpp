@@ -49,6 +49,5 @@ Wrestler::~Wrestler()
 
 const char* Wrestler::GetName() const {return full_name_;}
 int Wrestler::GetYearOfBorn() const {return year_of_born_;}
-int Wrestler::GetAge() const {return age_;}
 double Wrestler::GetWeight()const {return weight_;}
 int Wrestler::GetClub()const {return club_;}
