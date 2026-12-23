@@ -1,17 +1,17 @@
 #include "Roster.hpp"
 #include <iostream>
-#include <numeric_limits>
+#include <limits>
 
-Roster::Roster() : wres_list_(nullptr), k_wres_{},mass_range_{};
-Roster::Roster(size_t k_wres, size_t mass_range) : wres_list(new Wrestler [mass_range_]), k_wres_(k_wres), mass_range_(mass_range){}
-Roster::Roster(const Roster& other) : wres_list_(nullptr),k_wres_(other.k_wres_),mass_range_(other.mass_range)
+Roster::Roster() : wres_list_(nullptr), k_wres_{},mass_range_{}{}
+Roster::Roster(size_t k_wres, size_t mass_range) : wres_list_(new Wrestler [mass_range]), k_wres_(k_wres), mass_range_(mass_range){}
+Roster::Roster(const Roster& other) : wres_list_(nullptr),k_wres_(other.k_wres_),mass_range_(other.mass_range_)
 {
-    if(other.mass_range>0)
+    if(other.mass_range_>0)
     {
-        Wrestler* new_list = new Wrestler[other.mass_range];
-        for(size_t i = 0; i<other.k_wres; i++)
+        Wrestler* new_list = new Wrestler[other.mass_range_];
+        for(size_t i = 0; i<other.k_wres_; i++)
         {
-            new_list[i] = other.wres_list[i];
+            new_list[i] = other.wres_list_[i];
         }
         wres_list_ = new_list;
     }
@@ -34,19 +34,19 @@ void Roster::MemoryAdd()
     {
         new_mass[i] = wres_list_[i];
     }
-    delete[] wres_list;
+    delete[] wres_list_;
     mass_range_ = new_range;
     wres_list_ = new_mass;
 }
 
-Roster::Roster& operator=(const Roster& other)
+Roster& Roster::operator=(const Roster& other)
 {
     Wrestler* new_list = nullptr;
     if(this == &other){return *this;}
-    if(other.wres_list != nullptr)
+    if(other.wres_list_ != nullptr)
     {
       new_list = new Wrestler[other.mass_range_];
-      for(size_t i = 0; i < other.k_wres_)
+      for(size_t i = 0; i < other.k_wres_;i++)
       {
           new_list[i] = other.wres_list_[i];
       }
@@ -58,9 +58,9 @@ Roster::Roster& operator=(const Roster& other)
     return *this;
 }
 
-Roster::~Roster(){delete[] wres_list_}
+Roster::~Roster(){delete[] wres_list_;}
 
-size_t Roster::GetSize() const{return k_wres;}
+size_t Roster::GetSize() const{return k_wres_;}
 
 void Roster::SortByAge()
 {
@@ -70,7 +70,7 @@ void Roster::SortByAge()
       size_t min_indx = i;
       for(size_t j = i+1; j<k_wres_;i++)
       {
-          if(wres_list[j].GetYearsOfBorn() < wres_list_[min_indx].GetYearsOfBorn)
+          if(wres_list_[j].GetYearOfBorn() < wres_list_[min_indx].GetYearOfBorn())
           {
               min_indx = j;
           }
@@ -79,7 +79,7 @@ void Roster::SortByAge()
       {
           Wrestler wres_buff = wres_list_[i];
           wres_list_[i] = wres_list_[min_indx];
-          wres_list[min_indx] = wres_buff;
+          wres_list_[min_indx] = wres_buff;
       }
     }
 }
@@ -102,9 +102,26 @@ void Roster::SortByWeight()
         if(min_indx != i)
         {
             Wrestler buff = wres_list_[i];
-            wres_list[i] = wres_list_[min_indx];
+            wres_list_[i] = wres_list_[min_indx];
             wres_list_[min_indx] = buff;
         }
     }
 }
 
+const Wrestler& Roster::GetAt(size_t index)const
+{
+    if(index>=k_wres_)
+    {
+        throw std::out_of_range("k wres must be < POD\n");
+    }
+    return wres_list_[index];
+}
+void Roster::PushBack(const Wrestler& wrest)
+{
+    if(k_wres_ == mass_range_)
+    {
+       MemoryAdd();
+    }
+    wres_list_[k_wres_] = wrest;
+    k_wres_++;
+}
