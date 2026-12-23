@@ -1,6 +1,7 @@
 #include "Roster.hpp"
 #include <iostream>
 #include <limits>
+#include <cstring>
 
 Roster::Roster() : wres_list_(nullptr), k_wres_{},mass_range_{}{}
 Roster::Roster(size_t k_wres, size_t mass_range) : wres_list_(new Wrestler [mass_range]), k_wres_(k_wres), mass_range_(mass_range){}
@@ -124,4 +125,45 @@ void Roster::PushBack(const Wrestler& wrest)
     }
     wres_list_[k_wres_] = wrest;
     k_wres_++;
+}
+void Roster::Remove(size_t index)
+{
+  if(index>=k_wres_){ throw std::out_of_range("index must be less than k_wrestlers\n");}
+  for(size_t i = index; i<k_wres_-1;i++)
+  {
+      wres_list_[i] = wres_list_[i+1];
+  }
+    k_wres_--;  
+}
+void Roster::Remove(const char* name)
+{
+    for(size_t i = 0; i<k_wres_;i++)
+    {
+        if(name == nullptr || wres_list_[i].GetName() == nullptr) {throw std::invalid_argument("unreal name");}
+        if(std::strcmp(wres_list_[i].GetName(),name) == 0)
+        {
+          Remove(i);
+          return;
+        }
+     }
+
+    throw std::invalid_argument("Wrestler not found\n");
+}
+
+Roster Roster::Filter(int min_year, int max_year, double min_weight,double max_weight)const
+{
+    Roster result;
+
+    for(size_t i = 0; i<k_wres_; i++)
+    {
+        if(wres_list_[i].GetYearOfBorn()>= min_year && wres_list_[i].GetYearOfBorn() <= max_year)
+        {
+            if(wres_list_[i].GetWeight() >= min_weight && wres_list_[i].GetWeight() <= max_weight)
+            {
+                result.PushBack(wres_list_[i]);
+            }
+        }
+    }
+
+    return result;
 }

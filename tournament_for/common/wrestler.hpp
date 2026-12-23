@@ -11,7 +11,7 @@ class Wrestler
     public:
 
     Wrestler();
-    Wrestler(char* full_name, int year_of_born, int age, double weight, int club);
+    Wrestler(char* full_name, int year_of_born, double weight, int club);
     Wrestler(const Wrestler& other);
     Wrestler& operator=(const Wrestler& other);   
 

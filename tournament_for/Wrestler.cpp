@@ -2,7 +2,7 @@
 #include <cstring>
 #include "wrestler.hpp"
 
-Wrestler::Wrestler(char* full_name, int year_of_born, int age, double weight, int club) : full_name_(nullptr), year_of_born_(year_of_born), age_(age), weight_(weight), club_(club)
+Wrestler::Wrestler(char* full_name, int year_of_born, double weight, int club) : full_name_(nullptr), year_of_born_(year_of_born), weight_(weight), club_(club)
 {
     if (full_name != nullptr)
     {
@@ -11,7 +11,7 @@ Wrestler::Wrestler(char* full_name, int year_of_born, int age, double weight, in
     }
 } 
 
-Wrestler::Wrestler(const Wrestler& other) : full_name_(nullptr),year_of_born_(other.year_of_born_), age_(other.age_), weight_(other.weight_), club_(other.club_)
+Wrestler::Wrestler(const Wrestler& other) : full_name_(nullptr),year_of_born_(other.year_of_born_),weight_(other.weight_), club_(other.club_)
 {
       if(full_name_ != nullptr)
       {
@@ -31,7 +31,6 @@ Wrestler& Wrestler::operator=(const Wrestler& other)
     } 
     delete[] full_name_;
     full_name_ = new_name;
-    age_ = other.age_;
     year_of_born_ = other.year_of_born_;
     weight_ = other.weight_;
     club_ = other.club_;
@@ -40,7 +39,7 @@ Wrestler& Wrestler::operator=(const Wrestler& other)
     return *this;
 }
 
-Wrestler::Wrestler() : full_name_(nullptr), year_of_born_{}, age_{},weight_{},club_{}{}
+Wrestler::Wrestler() : full_name_(nullptr), year_of_born_{},weight_{},club_{}{}
 
 Wrestler::~Wrestler()
 {

@@ -1,7 +1,8 @@
+#ifndef PARSER_HPP
+#define PARESER_HPP
+
 #include "Roster.hpp"
-#include <iostream>
-#include <fstream>
-Roster LoadRosterFromFile()
-{
-    const 
-}
+
+Roster LoadRosterFromFile(const char* file);
+
+#endif

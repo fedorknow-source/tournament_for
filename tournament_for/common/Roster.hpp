@@ -25,6 +25,9 @@ class Roster
     const Wrestler& GetAt(size_t k_wres)const;
     void SortByWeight();
     void SortByAge();
+    Roster Filter(int min_year, int max_year, double min_weight, double max_weight)const;
+    void Remove(size_t index);
+    void Remove(const char* name);
 };
 
 #endif
